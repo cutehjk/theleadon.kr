@@ -1,5 +1,75 @@
 [
   {
+    "id": "20261102-1",
+    "title": "더리드온 뉴스레터 · 11월 2일 (월)",
+    "category": "newsletter",
+    "date": "2026-11-02",
+    "draft": true,
+    "vol": 2,
+    "sections": [
+      {
+        "title": "📮 국내 뉴스",
+        "items": [
+          {
+            "title": "\"AI를 통제하라\"…국내 솔루션 기업, AI 가드레일 시장 잰걸음",
+            "url": "https://www.aitimes.com/news/articleView.html?idxno=216914",
+            "source": "AI타임스 2026.11.02 17:14"
+          },
+          {
+            "title": "유·무인 복합체계 시대, 군수도 AI 전환... 네이버클라우드 실증 착수",
+            "url": "https://www.boannews.com/news/articleView.html?idxno=146929",
+            "source": "보안뉴스 2026.11.02 13:14"
+          },
+          {
+            "title": "크래프톤, 사회적 지능 갖춘 로봇 AI ‘루디 0.2’ 공개..팔로알토 연구소 개소",
+            "url": "https://www.aitimes.com/news/articleView.html?idxno=216886",
+            "source": "AI타임스 2026.11.02 11:55"
+          },
+          {
+            "title": "한국 기업 최다 타격 랜섬웨어 ‘논’, 공격 위한 AI에만 월 1000만원 썼다",
+            "url": "https://www.boannews.com/news/articleView.html?idxno=146900",
+            "source": "보안뉴스 2026.10.31 14:20"
+          },
+          {
+            "title": "과기정통부, 국민 AI 서비스 혁신추진단장에 김세웅 전 카카오 부사장 선임",
+            "url": "https://www.aitimes.com/news/articleView.html?idxno=216898",
+            "source": "AI타임스 2026.11.02 15:55"
+          }
+        ]
+      },
+      {
+        "title": "🌍 해외 뉴스",
+        "items": [
+          {
+            "title": "커서에서 '클로드 코드' 사칭 악성 프로그램 유포…최대 5000명 영향",
+            "url": "https://www.aitimes.com/news/articleView.html?idxno=216919",
+            "source": "AI타임스 2026.11.02 16:57"
+          },
+          {
+            "title": "구글, 인터넷 없이 작동하는 '제미나이 라이브' 개발 중",
+            "url": "https://www.aitimes.com/news/articleView.html?idxno=216841",
+            "source": "AI타임스 2026.10.31 17:55"
+          },
+          {
+            "title": "앤트로픽도 뚫렸다...캐서드럴, 에이전트로 12시간 만에 내부망 침투",
+            "url": "https://www.aitimes.com/news/articleView.html?idxno=216701",
+            "source": "AI타임스 2026.10.27 14:42"
+          },
+          {
+            "title": "구글, 1년 만에 AI 성능 평가 1위 탈환…'제미나이 4 카본' 출시",
+            "url": "https://www.aitimes.com/news/articleView.html?idxno=216768",
+            "source": "AI타임스 2026.10.29 05:22"
+          },
+          {
+            "title": "오픈AI, ‘GPT-6.1 테라’ 출시…자동화 성능 높이고 가격 낮춰",
+            "url": "https://www.aitimes.com/news/articleView.html?idxno=216690",
+            "source": "AI타임스 2026.10.27 08:01"
+          }
+        ]
+      }
+    ]
+  },
+  {
     "id": "20261016-2",
     "title": "더리드온 뉴스레터 · 10월 16일 (금)",
     "cover": "news/images/20261016-vol1.jpg",
