@@ -26,24 +26,30 @@
 <!-- 로그인 -->
 <div class="adm-panel" id="login">
 <h2>관리자 로그인</h2>
-<p>GitHub '접근 키(토큰)'를 붙여 넣으면 소식 글을 쓰고 고칠 수 있습니다.</p>
-<div class="adm-saved" id="saved" hidden><p>이 브라우저에 저장된 접근 키가 있습니다. 그대로 쓰려면 관리자 화면으로 가고, 새 키로 바꾸려면 아래에 새 키를 넣으세요.</p>
-<div class="adm-saved-acts"><a class="btn btn-navy" id="go-admin" href="admin.html">관리자 화면으로</a><button class="btn btn-line" type="button" id="forget">저장된 키 지우기</button></div></div>
-<form id="login-form">
-<div class="fld"><label for="token">접근 키</label><input type="password" id="token" autocomplete="off" placeholder="github_pat_로 시작하는 키" required></div>
-<div class="checks fld"><label><input type="checkbox" id="remember" checked> 이 컴퓨터에 기억하기 (공용 PC에서는 해제)</label></div>
+<p>관리자 아이디와 비밀번호로 로그인하면 소식 글을 쓰고 고칠 수 있습니다.</p>
+<div class="adm-saved" id="saved" hidden><p id="saved-text">이미 로그인되어 있습니다.</p>
+<div class="adm-saved-acts"><a class="btn btn-navy" id="go-admin" href="admin.html">관리자 화면으로</a><button class="btn btn-line" type="button" id="forget">로그아웃</button></div></div>
+<form id="login-form" autocomplete="on">
+<div class="fld"><label for="uid">아이디</label><input type="text" id="uid" name="username" autocomplete="username" autocapitalize="off" spellcheck="false" required></div>
+<div class="fld"><label for="upw">비밀번호</label><input type="password" id="upw" name="password" autocomplete="current-password" required></div>
+<div class="checks fld"><label><input type="checkbox" id="remember" checked> 이 컴퓨터에서 로그인 유지 (공용 PC에서는 해제)</label></div>
 <button class="btn btn-navy" type="submit" id="btn-login">로그인</button>
 </form>
-<details><summary>접근 키 만드는 방법</summary>
-<ol>
-<li>GitHub(cutehjk 계정)에 로그인한 상태에서 <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">새 접근 키 만들기 화면</a>을 엽니다.</li>
-<li><b>Token name</b>: <code>홈페이지 소식 관리</code>처럼 알아보기 쉬운 이름을 적습니다.</li>
-<li><b>Expiration</b>(만료일): 원하는 기간을 고릅니다. 만료되면 같은 방법으로 새로 만들면 됩니다.</li>
-<li><b>Repository access</b>: <b>Only select repositories</b>를 고르고 <code>cutehjk/theleadon.kr</code>를 선택합니다.</li>
-<li><b>Permissions</b> → <b>Repository permissions</b> → <b>Contents</b>를 <b>Read and write</b>로 바꿉니다.</li>
-<li>맨 아래 <b>Generate token</b>을 누르고, 나온 키를 복사해 위 칸에 붙여 넣습니다. (키는 다시 볼 수 없으니 이 화면에서 바로 붙여 넣으세요)</li>
-</ol>
-</details>
+<p class="adm-note">아이디가 없거나 비밀번호를 잊었으면 대표 관리자에게 계정 생성·비밀번호 재설정을 요청하세요.</p>
+</div>
+
+<!-- 처음 한 번: 대표 관리자 계정 만들기 (계정이 하나도 없을 때만 보임) -->
+<div class="adm-panel" id="setup" hidden>
+<h2>첫 관리자 계정 만들기</h2>
+<p>아직 관리자 계정이 없습니다. 설치할 때 정한 확인 코드로 대표 관리자 계정을 만드세요. 한 번 만들면 이 화면은 다시 나오지 않습니다.</p>
+<form id="setup-form" autocomplete="off">
+<div class="fld"><label for="s-code">확인 코드</label><input type="password" id="s-code" required></div>
+<div class="fld"><label for="s-id">아이디 (영문 소문자·숫자 3~30자)</label><input type="text" id="s-id" autocomplete="username" autocapitalize="off" spellcheck="false" required></div>
+<div class="fld"><label for="s-name">이름</label><input type="text" id="s-name" maxlength="30" required></div>
+<div class="fld"><label for="s-pw">비밀번호 (10자 이상, 영문과 숫자 함께)</label><input type="password" id="s-pw" autocomplete="new-password" required></div>
+<div class="fld"><label for="s-pw2">비밀번호 확인</label><input type="password" id="s-pw2" autocomplete="new-password" required></div>
+<button class="btn btn-navy" type="submit" id="btn-setup">대표 관리자 만들기</button>
+</form>
 </div>
 
 </div></section>
@@ -57,7 +63,8 @@
 </div></footer>
 <script src="news.js?v=9"></script>
 
-<script src="login.js?v=1"></script>
+<script src="admin-config.js?v=1"></script>
+<script src="login.js?v=2"></script>
 
 </body>
 </html>

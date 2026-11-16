@@ -4,7 +4,9 @@
   var REPO = 'cutehjk/theleadon.kr';
   var BRANCH = new URLSearchParams(location.search).get('branch') || 'main';
   var POSTS = 'news/posts.json';
-  var KEY = 'tlo-admin-token';
+  var KEY = 'tlo-admin-token';   // 로그인 서버가 준 로그인 표시 (12시간)
+  var API = window.TLO_ADMIN_API || '';
+  var me = null;
   var MAX_FILE = 20 * 1024 * 1024;
   var MAX_IMG_W = 1600;
   var MAX_PINNED = 3;
@@ -19,7 +21,7 @@
     m.hidden = !text; m.textContent = text || ''; m.className = 'adm-msg' + (kind ? ' ' + kind : '');
     if (text) m.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
   }
-  function show(id) { ['board', 'editor'].forEach(function (k) { $(k).hidden = k !== id; }); }
+  function show(id) { ['board', 'editor', 'account'].forEach(function (k) { $(k).hidden = k !== id; }); }
   function today() { var d = new Date(); return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
   function rand() { return Math.random().toString(36).slice(2, 7); }
   function sizeLabel(file) {
@@ -40,25 +42,27 @@
   /* ---------- GitHub API ---------- */
   function api(path, opt) {
     opt = opt || {};
-    return fetch('https://api.github.com/repos/' + REPO + path, {
+    return fetch(API + '/gh' + path, {
       method: opt.method || 'GET',
       cache: 'no-store',
       headers: {
         'Authorization': 'Bearer ' + token,
         'Accept': opt.raw ? 'application/vnd.github.raw+json' : 'application/vnd.github+json',
-        'X-GitHub-Api-Version': '2022-11-28'
+        'Content-Type': 'application/json'
       },
       body: opt.body ? JSON.stringify(opt.body) : undefined
     }).then(function (r) {
       if (r.ok) return opt.raw ? r.text() : r.json();
       var err = new Error('GitHub ' + r.status); err.status = r.status;
+      if (r.status === 401 && token) { store(''); toLogin('expired'); }   // 로그인 시간이 끝남
       throw err;
     });
   }
   function explain(e) {
-    if (e.status === 401) return '접근 키가 올바르지 않거나 만료되었습니다. [로그아웃] 후 새 키로 다시 로그인해 주세요.';
-    if (e.status === 403) return '접근 키에 쓰기 권한이 없습니다. 키 설정에서 Contents를 "Read and write"로 바꿔 주세요.';
-    if (e.status === 404) return '저장소를 찾을 수 없습니다. 키를 만들 때 cutehjk/theleadon.kr 저장소를 선택했는지 확인해 주세요.';
+    if (e.status === 401) return '로그인 시간이 끝났습니다. 다시 로그인해 주세요.';
+    if (e.status === 403) return '저장 권한에 문제가 있습니다. 대표 관리자에게 알려 주세요. (로그인 서버의 GitHub 키 권한 확인)';
+    if (e.status === 404) return '저장소를 찾을 수 없습니다. 대표 관리자에게 알려 주세요. (로그인 서버의 GitHub 키 저장소 확인)';
+    if (e.status === 502) return '로그인 서버의 GitHub 키가 만료되었거나 폐기되었습니다. 대표 관리자가 Cloudflare Worker의 GITHUB_TOKEN을 새 키로 바꿔야 합니다.';
     if (e.status === 422 || e.status === 409) return '다른 곳에서 동시에 수정되어 저장하지 못했습니다. 다시 시도해 주세요.';
     return '저장 중 문제가 생겼습니다. 인터넷 연결을 확인하고 다시 시도해 주세요. (' + e.message + ')';
   }
@@ -183,7 +187,11 @@
   function connect(t, remember) {
     token = t;
     msg('불러오는 중…');
-    return readPosts(BRANCH).then(function (list) {
+    return acct('/me').then(function (u) {
+      if (!u.ok) { var e = new Error('login'); e.status = 401; throw e; }
+      me = u; showWho();
+      return readPosts(BRANCH);
+    }).then(function (list) {
       // 쓰기 권한 확인
       return api('').then(function (repo) {
         if (repo.permissions && !repo.permissions.push) { var e = new Error('no push'); e.status = 403; throw e; }
@@ -194,7 +202,8 @@
       });
     }).catch(function (e) {
       token = '';
-      if (e.status === 401 || e.status === 403 || e.status === 404) { store(''); toLogin(e.status); return false; }
+      if (e.status === 401) { store(''); toLogin('expired'); return false; }
+      if (e.status === 403 || e.status === 404) { show('board'); msg(explain(e), 'err'); return false; }
       msg(explain(e), 'err');
       return false;
     });
@@ -474,9 +483,68 @@
       .catch(function (err) { msg(explain(err), 'err'); });
   }
 
+  /* ---------- 계정 (로그인 서버) ---------- */
+  function acct(path, body) {
+    return fetch(API + path, { method: body ? 'POST' : 'GET', cache: 'no-store', headers: { Authorization: 'Bearer ' + token, 'Content-Type': 'application/json' }, body: body ? JSON.stringify(body) : undefined })
+      .then(function (r) { return r.json().catch(function () { return { ok: false, error: 'server' }; }).then(function (x) { x.status = r.status; if (r.status === 401 && token) { store(''); toLogin('expired'); } return x; }); });
+  }
+  function showWho() {
+    $('who').hidden = false;
+    $('who').textContent = me.name + ' (' + me.id + ')' + (me.role === 'owner' ? ' · 대표 관리자' : '') + '로 로그인했습니다.';
+    $('btn-users').hidden = me.role !== 'owner';
+  }
+  var PWERR = { wrong_old: '지금 비밀번호가 맞지 않습니다.', bad_id: '아이디는 영문 소문자·숫자·점·밑줄·빼기로 3~30자로 정해 주세요.', exists: '이미 있는 아이디입니다.', self: '자기 계정은 지울 수 없습니다.', owner_only: '대표 관리자만 할 수 있습니다.' };
+  function acctErr(x) { return PWERR[x.error] || x.message || '처리하지 못했습니다. 잠시 뒤 다시 시도해 주세요.'; }
+  function renderUsers() {
+    if (!me || me.role !== 'owner') { $('users-box').hidden = true; return; }
+    $('users-box').hidden = false;
+    acct('/users').then(function (x) {
+      if (!x.ok) { $('users').innerHTML = '<li>' + esc(acctErr(x)) + '</li>'; return; }
+      $('users').innerHTML = x.users.map(function (u) {
+        return '<li><span class="adm-title">' + esc(u.name) + ' <small>(' + esc(u.id) + ')</small>' + (u.role === 'owner' ? ' <span class="pin">대표</span>' : '') + '</span>'
+          + '<span class="news-date">' + (u.last ? '최근 로그인 ' + esc(u.last.slice(0, 10).replace(/-/g, '.')) : '로그인 기록 없음') + '</span>'
+          + '<span class="acts"><button type="button" data-reset="' + esc(u.id) + '">비밀번호 재설정</button>' + (u.id === me.id ? '' : '<button type="button" class="del" data-udel="' + esc(u.id) + '">삭제</button>') + '</span></li>';
+      }).join('');
+    });
+  }
+  function openAccount() { show('account'); msg(''); $('pw-user').value = me ? me.id : ''; renderUsers(); }
+
   /* ---------- 이벤트 ---------- */
+  $('btn-account').addEventListener('click', openAccount);
+  $('btn-users').addEventListener('click', function () { openAccount(); setTimeout(function () { $('users-box').scrollIntoView({ block: 'start', behavior: 'smooth' }); }, 50); });
+  $('btn-back').addEventListener('click', function () { msg(''); renderBoard(); });
+  $('pw-form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    if ($('pw-new').value !== $('pw-new2').value) return msg('새 비밀번호 확인이 맞지 않습니다.', 'err');
+    acct('/password', { old: $('pw-old').value, pw: $('pw-new').value }).then(function (x) {
+      if (!x.ok) return msg(acctErr(x), 'err');
+      var keep = (function () { try { return !!localStorage.getItem(KEY); } catch (er) { return false; } })();
+      token = x.token; store(x.token, keep); $('pw-form').reset();
+      msg('비밀번호를 바꿨습니다. 다른 기기의 로그인은 끝납니다.', 'ok');
+    });
+  });
+  $('user-form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    acct('/users', { id: $('u-id').value.trim().toLowerCase(), name: $('u-name').value.trim(), pw: $('u-pw').value, role: $('u-owner').checked ? 'owner' : 'editor' }).then(function (x) {
+      if (!x.ok) return msg(acctErr(x), 'err');
+      msg('계정 ' + $('u-id').value.trim().toLowerCase() + '을(를) 만들었습니다. 아이디와 처음 비밀번호를 전해 주세요.', 'ok');
+      $('user-form').reset(); renderUsers();
+    });
+  });
+  $('users').addEventListener('click', function (e) {
+    var r = e.target.closest('[data-reset]'), d = e.target.closest('[data-udel]');
+    if (r) {
+      var pw = prompt(r.dataset.reset + ' 계정의 새 비밀번호를 입력하세요. (10자 이상, 영문과 숫자 함께)');
+      if (!pw) return;
+      acct('/users/reset', { id: r.dataset.reset, pw: pw }).then(function (x) { msg(x.ok ? r.dataset.reset + ' 계정의 비밀번호를 새로 정했습니다. 그 계정의 기존 로그인은 끝납니다.' : acctErr(x), x.ok ? 'ok' : 'err'); });
+    }
+    if (d) {
+      if (!confirm(d.dataset.udel + ' 계정을 지울까요? 그 사람은 더는 로그인할 수 없습니다.')) return;
+      acct('/users/delete', { id: d.dataset.udel }).then(function (x) { msg(x.ok ? '계정을 지웠습니다.' : acctErr(x), x.ok ? 'ok' : 'err'); renderUsers(); });
+    }
+  });
   $('btn-logout').addEventListener('click', function () {
-    if (!confirm('로그아웃할까요? 이 브라우저에 저장된 접근 키가 지워지고, 다시 쓰려면 접근 키로 로그인해야 합니다.')) return;
+    if (!confirm('로그아웃할까요?')) return;
     store(''); token = ''; posts = []; location.href = 'login.html?reason=logout';
   });
   $('tabs').addEventListener('click', function (e) {
