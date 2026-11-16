@@ -19,7 +19,7 @@
     m.hidden = !text; m.textContent = text || ''; m.className = 'adm-msg' + (kind ? ' ' + kind : '');
     if (text) m.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
   }
-  function show(id) { ['login', 'board', 'editor'].forEach(function (k) { $(k).hidden = k !== id; }); }
+  function show(id) { ['board', 'editor'].forEach(function (k) { $(k).hidden = k !== id; }); }
   function today() { var d = new Date(); return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
   function rand() { return Math.random().toString(36).slice(2, 7); }
   function sizeLabel(file) {
@@ -29,6 +29,11 @@
   }
   function store(t, remember) {
     try { localStorage.removeItem(KEY); sessionStorage.removeItem(KEY); if (t) (remember ? localStorage : sessionStorage).setItem(KEY, t); } catch (e) {}
+  }
+  // 로그인 페이지로 보냄 (지금 보던 주소를 next로 넘겨 로그인 뒤 돌아옴)
+  function toLogin(reason) {
+    var back = 'admin.html' + location.search;
+    location.replace('login.html?' + (reason ? 'reason=' + reason + '&' : '') + 'next=' + encodeURIComponent(back));
   }
   function stored() { try { return localStorage.getItem(KEY) || sessionStorage.getItem(KEY) || ''; } catch (e) { return ''; } }
 
@@ -51,7 +56,7 @@
     });
   }
   function explain(e) {
-    if (e.status === 401) return '접근 키가 올바르지 않거나 만료되었습니다. [연결 해제] 후 새 키로 다시 연결해 주세요.';
+    if (e.status === 401) return '접근 키가 올바르지 않거나 만료되었습니다. [로그아웃] 후 새 키로 다시 로그인해 주세요.';
     if (e.status === 403) return '접근 키에 쓰기 권한이 없습니다. 키 설정에서 Contents를 "Read and write"로 바꿔 주세요.';
     if (e.status === 404) return '저장소를 찾을 수 없습니다. 키를 만들 때 cutehjk/theleadon.kr 저장소를 선택했는지 확인해 주세요.';
     if (e.status === 422 || e.status === 409) return '다른 곳에서 동시에 수정되어 저장하지 못했습니다. 다시 시도해 주세요.';
@@ -189,8 +194,7 @@
       });
     }).catch(function (e) {
       token = '';
-      if (e.status === 401) store('');
-      show('login');
+      if (e.status === 401 || e.status === 403 || e.status === 404) { store(''); toLogin(e.status); return false; }
       msg(explain(e), 'err');
       return false;
     });
@@ -471,15 +475,9 @@
   }
 
   /* ---------- 이벤트 ---------- */
-  $('login-form').addEventListener('submit', function (e) {
-    e.preventDefault();
-    var t = $('token').value.trim();
-    if (!t) return;
-    connect(t, $('remember').checked).then(function (ok) { if (ok) { $('token').value = ''; renderBoard(); } });
-  });
   $('btn-logout').addEventListener('click', function () {
-    if (!confirm('이 컴퓨터에서 연결을 해제할까요? 다시 쓰려면 접근 키를 붙여 넣어야 합니다.')) return;
-    store(''); token = ''; posts = []; msg(''); show('login');
+    if (!confirm('로그아웃할까요? 이 브라우저에 저장된 접근 키가 지워지고, 다시 쓰려면 접근 키로 로그인해야 합니다.')) return;
+    store(''); token = ''; posts = []; location.href = 'login.html?reason=logout';
   });
   $('tabs').addEventListener('click', function (e) {
     var a = e.target.closest('[data-tab]'); if (!a) return;
@@ -554,7 +552,7 @@
   var q = new URLSearchParams(location.search);
   msg('');
   var t = stored();
-  if (!t) { show('login'); return; }
+  if (!t) { toLogin(''); return; }
   connect(t).then(function (ok) {
     if (!ok) return;
     var editId = q.get('edit'), newCat = q.get('new');

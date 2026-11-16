@@ -385,6 +385,7 @@ td.name{font-weight:700;color:var(--accent-text);white-space:nowrap}
 .adm-panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);padding:28px;box-shadow:var(--shadow)}
 .adm-panel h2{font-size:21px;margin:0 0 6px}
 .adm-panel>p{color:var(--muted);margin:0 0 20px}
+.adm-saved{margin:0 0 22px;padding:16px 18px;border:1px solid var(--line);border-radius:var(--r-sm);background:var(--surface-2)}.adm-saved p{margin:0 0 12px;color:var(--muted)}.adm-saved-acts{display:flex;flex-wrap:wrap;gap:8px}
 .adm-msg{margin:0 0 20px;padding:12px 16px;border-radius:var(--r-sm);background:var(--surface-2);font-weight:500}
 .adm-msg.ok{background:#E6F4EC;color:#1D5A37}.adm-msg.err{background:#FBE9E7;color:#8A2A1C}
 :root[data-theme="dark"] .adm-msg.ok{background:#173A28;color:#9FDDB8}:root[data-theme="dark"] .adm-msg.err{background:#42201B;color:#F3B2A6}
