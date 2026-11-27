@@ -1,5 +1,65 @@
 [
   {
+    "id": "20261127-1",
+    "title": "더리드온 뉴스레터 · 11월 27일 (금)",
+    "category": "newsletter",
+    "date": "2026-11-27",
+    "draft": true,
+    "vol": 3,
+    "sections": [
+      {
+        "title": "📮 국내 뉴스",
+        "items": [
+          {
+            "title": "선박 OT 보안 기술, 철도·항공·AI로 확장",
+            "url": "https://zdnet.co.kr/view/?no=20261127100035",
+            "source": "ZDNet Korea 2026.11.27 10:06"
+          },
+          {
+            "title": "LTE 떼어낸 5G...필요한 품질 골라 쓰는 통신 온다",
+            "url": "https://zdnet.co.kr/view/?no=20261126165527",
+            "source": "ZDNet Korea 2026.11.26 18:29"
+          },
+          {
+            "title": "인핸스, 국방 AI 역량 강화 돕는다…국방정보본부 자문기업 위촉",
+            "url": "https://zdnet.co.kr/view/?no=20261126101709",
+            "source": "ZDNet Korea 2026.11.26 10:17"
+          },
+          {
+            "title": "이광재 텔레칩스 전무 \"피지컬 AI 주류는 50톱스 전성비\"",
+            "url": "https://zdnet.co.kr/view/?no=20261125123837",
+            "source": "ZDNet Korea 2026.11.26 09:00"
+          },
+          {
+            "title": "원전 업무에도 AI 에이전트 심는다…네이버클라우드, 한수원과 맞손",
+            "url": "https://zdnet.co.kr/view/?no=20261125124028",
+            "source": "ZDNet Korea 2026.11.25 12:40"
+          }
+        ]
+      },
+      {
+        "title": "🌍 해외 뉴스",
+        "items": [
+          {
+            "title": "엔비디아, AI 영상 생성 모델 '코스모스 3 나노' 12GB GPU 실행법 공개",
+            "url": "https://zdnet.co.kr/view/?no=20261126143954",
+            "source": "ZDNet Korea 2026.11.26 14:39"
+          },
+          {
+            "title": "\"AI에이전트 장기 메모리 해커 표적\"...포티넷, 내년 전망",
+            "url": "https://zdnet.co.kr/view/?no=20261125230044",
+            "source": "ZDNet Korea 2026.11.25 23:00"
+          },
+          {
+            "title": "엔비디아, AI 에이전트로 신약·신소재 개발 앞당긴다",
+            "url": "https://zdnet.co.kr/view/?no=20261123172851",
+            "source": "ZDNet Korea 2026.11.23 17:28"
+          }
+        ]
+      }
+    ]
+  },
+  {
     "id": "20261102-1",
     "title": "더리드온 뉴스레터 · 11월 2일 (월)",
     "category": "newsletter",
