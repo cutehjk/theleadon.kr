@@ -1,5 +1,75 @@
 [
   {
+    "id": "20261204-1",
+    "title": "더리드온 뉴스레터 · 12월 4일 (금)",
+    "category": "newsletter",
+    "date": "2026-12-04",
+    "draft": true,
+    "vol": 4,
+    "sections": [
+      {
+        "title": "📮 국내 뉴스",
+        "items": [
+          {
+            "title": "무기체계 속 반도체 국산화…법제처·방사청, 제도 정비 나서",
+            "url": "https://zdnet.co.kr/view/?no=20261204142852",
+            "source": "ZDNet Korea 2026.12.04 14:28"
+          },
+          {
+            "title": "현대차 모셔널, 미국서 운전자 없는 로보택시 상용화",
+            "url": "https://zdnet.co.kr/view/?no=20261204085511",
+            "source": "ZDNet Korea 2026.12.04 10:02"
+          },
+          {
+            "title": "[카드뉴스] AI가 암호의 약점을 찾았대요, 내 정보는 안전할까요",
+            "url": "https://zdnet.co.kr/view/?no=20261203102938",
+            "source": "ZDNet Korea 2026.12.04 08:20"
+          },
+          {
+            "title": "세종대 AX대학원-유진테크원, AI 공동기술 개발·인재 양성 협력",
+            "url": "https://zdnet.co.kr/view/?no=20261204145951",
+            "source": "ZDNet Korea 2026.12.04 14:59"
+          },
+          {
+            "title": "[AI는 지금] AI 3강에 9.4조 쏟는 한국…경쟁국 전략은",
+            "url": "https://zdnet.co.kr/view/?no=20261204102334",
+            "source": "ZDNet Korea 2026.12.04 10:43"
+          }
+        ]
+      },
+      {
+        "title": "🌍 해외 뉴스",
+        "items": [
+          {
+            "title": "[영상] 중국, 로봇 늑대 지휘하는 휴머노이드 병사 공개…미래 전장 바뀔까",
+            "url": "https://zdnet.co.kr/view/?no=20261204104215",
+            "source": "ZDNet Korea 2026.12.04 13:26"
+          },
+          {
+            "title": "IBM, AI로 스토리지 관리 부담 90% 줄인다…랜섬웨어 60초 내 탐지",
+            "url": "https://zdnet.co.kr/view/?no=20261204114935",
+            "source": "ZDNet Korea 2026.12.04 11:51"
+          },
+          {
+            "title": "전 NSA 국장, AI발 RSA 붕괴설 반박",
+            "url": "https://zdnet.co.kr/view/?no=20261204112614",
+            "source": "ZDNet Korea 2026.12.04 11:43"
+          },
+          {
+            "title": "AI 감시 피하는 능력 1년 새 커져…영국 정부 연구소 시험 결과",
+            "url": "https://zdnet.co.kr/view/?no=20261204143215",
+            "source": "ZDNet Korea 2026.12.04 14:32"
+          },
+          {
+            "title": "아마존 '에르고', 공개 직후 허깅페이스 인기 AI 모델 1위 올라",
+            "url": "https://zdnet.co.kr/view/?no=20261204044913",
+            "source": "ZDNet Korea 2026.12.04 04:50"
+          }
+        ]
+      }
+    ]
+  },
+  {
     "id": "20261127-1",
     "title": "더리드온 뉴스레터 · 11월 27일 (금)",
     "category": "newsletter",
