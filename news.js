@@ -1,6 +1,31 @@
 /* 소식·뉴스레터 게시판: news/posts.json 의 글을 읽어 홈·목록·상세 화면을 그립니다.
    category가 newsletter인 글은 뉴스레터(newsletter.html), 나머지는 소식(news.html)에 표시합니다.
    글이 하나도 없으면 홈의 해당 섹션과 푸터 링크를 숨깁니다. 관리자 글쓰기 화면은 admin.html/admin.js. */
+/* 상단 하위 메뉴: 넓은 화면에서 상위 메뉴를 누르면 열고, 다시 누르거나 바깥을 누르거나 Esc 로 닫음.
+   좁은 화면(860px 이하)은 하위 메뉴 대신 페이지의 탭(subnav)을 쓰므로 상위 메뉴가 바로 이동함. */
+(function () {
+  var wide = window.matchMedia('(min-width: 861px)');
+  var dds = [].slice.call(document.querySelectorAll('.nav .dd'));
+  function close(except) {
+    dds.forEach(function (d) { if (d !== except) { d.classList.remove('open'); d.firstElementChild.setAttribute('aria-expanded', 'false'); } });
+  }
+  dds.forEach(function (d) {
+    var top = d.firstElementChild;
+    top.setAttribute('aria-haspopup', 'true');
+    top.setAttribute('aria-expanded', 'false');
+    top.addEventListener('click', function (e) {
+      if (!wide.matches) return;
+      e.preventDefault();
+      var open = !d.classList.contains('open');
+      close(d);
+      d.classList.toggle('open', open);
+      top.setAttribute('aria-expanded', String(open));
+    });
+  });
+  document.addEventListener('click', function (e) { if (!e.target.closest || !e.target.closest('.nav .dd')) close(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+})();
+
 (function () {
   var CATEGORIES = {
     notice: { label: '공지', en: 'NOTICE' },
