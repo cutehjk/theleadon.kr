@@ -196,6 +196,13 @@ td.name{font-weight:700;color:var(--accent-text);white-space:nowrap}
 .org .ceo h3 span{font-size:14px;color:var(--brass);font-weight:600}
 .org .ceo ul{margin:14px 0 0;padding-left:18px;color:var(--on-navy-muted);font-size:14.5px}
 .org .stem{width:2px;height:36px;background:var(--line)}
+.org-top{width:100%;display:grid;grid-template-columns:minmax(0,1fr) min(440px,100%) minmax(0,1fr);align-items:center}
+.org-top .ceo{grid-column:2}
+.advisor{grid-column:3;justify-self:start;position:relative;margin-left:40px;width:min(250px,calc(100% - 40px));padding:18px 20px;border-style:dashed;box-shadow:none}
+.advisor::before{content:"";position:absolute;left:-42px;top:50%;width:40px;border-top:2px dashed var(--line)}
+.advisor h4{font-size:16px;color:var(--ink);display:inline-block;margin-right:8px}
+.advisor .count{display:inline-block;font-size:12px;font-weight:700;padding:2px 10px;border-radius:999px;background:var(--surface-2);color:var(--muted)}
+.advisor ul{margin:10px 0 0;padding-left:18px;font-size:14px;color:var(--muted);display:flex;flex-direction:column;gap:3px}
 .org .teams{width:100%;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;position:relative;padding-top:36px}
 .org .teams::before{content:"";position:absolute;top:0;left:12.5%;right:12.5%;height:2px;background:var(--line)}
 .team{padding:24px;position:relative;border-top:4px solid var(--tone)}
@@ -211,6 +218,7 @@ td.name{font-weight:700;color:var(--accent-text);white-space:nowrap}
 .headcount b{color:var(--accent-text);margin-left:6px;font-variant-numeric:tabular-nums}
 .headcount .total{background:var(--navy);color:#fff;border-color:var(--navy)}
 .headcount .total b{color:var(--brass)}
+@media (max-width:1100px){.org-top{display:flex;flex-direction:column;align-items:center}.advisor{margin:24px 0 0;width:min(440px,100%)}.advisor::before{left:50%;top:-26px;width:0;height:24px;border-top:0;border-left:2px dashed var(--line)}}
 @media (max-width:960px){.org .teams{grid-template-columns:repeat(2,minmax(0,1fr))}.org .teams::before,.team::before{display:none}.org .teams{padding-top:24px}.org .stem{height:24px}}
 @media (max-width:560px){.org .teams{grid-template-columns:minmax(0,1fr)}}
 
