@@ -1,5 +1,75 @@
 [
   {
+    "id": "20261211-1",
+    "title": "더리드온 뉴스레터 · 12월 11일 (금)",
+    "category": "newsletter",
+    "date": "2026-12-11",
+    "draft": false,
+    "vol": 5,
+    "sections": [
+      {
+        "title": "📮 국내 뉴스",
+        "items": [
+          {
+            "title": "SGA솔루션즈 \"AI로 빨라진 공격, '패치 공백' 노려\"",
+            "url": "https://zdnet.co.kr/view/?no=20261211122715",
+            "source": "ZDNet Korea 2026.12.11 12:27"
+          },
+          {
+            "title": "김일동 방사청장 \"AI·드론 신속 전력화…한미 협력 전방위 확대\"",
+            "url": "https://zdnet.co.kr/view/?no=20261211112816",
+            "source": "ZDNet Korea 2026.12.11 11:28"
+          },
+          {
+            "title": "KAI, 무기체계에 국산 AI 반도체 넣는다…수퍼게이트·가온칩스와 협력",
+            "url": "https://zdnet.co.kr/view/?no=20261209154050",
+            "source": "ZDNet Korea 2026.12.09 15:40"
+          },
+          {
+            "title": "육·해·공 하나로 잇는 국산 AI…NC AI, 방산 3사와 맞손",
+            "url": "https://zdnet.co.kr/view/?no=20261209135911",
+            "source": "ZDNet Korea 2026.12.09 13:59"
+          },
+          {
+            "title": "배경훈 부총리 \"국민 모두가 AI 활용해야 진정한 AI 강국\"",
+            "url": "https://zdnet.co.kr/view/?no=20261211114038",
+            "source": "ZDNet Korea 2026.12.11 11:55"
+          }
+        ]
+      },
+      {
+        "title": "🌍 해외 뉴스",
+        "items": [
+          {
+            "title": "[영상] 7000명 지켜본 휴머노이드 로봇들의 '실전 격투'",
+            "url": "https://zdnet.co.kr/view/?no=20261211103614",
+            "source": "ZDNet Korea 2026.12.11 13:57"
+          },
+          {
+            "title": "미 사이버사령부 내부망 2곳 해킹",
+            "url": "https://zdnet.co.kr/view/?no=20261211105707",
+            "source": "ZDNet Korea 2026.12.11 11:08"
+          },
+          {
+            "title": "오픈AI, 전문가도 수주 걸리는 분자 구조...수 시간 만에 분석",
+            "url": "https://zdnet.co.kr/view/?no=20261211095938",
+            "source": "ZDNet Korea 2026.12.11 10:28"
+          },
+          {
+            "title": "美 민주당, 의회 내 AI 규제 전담 특별위원회 신설 추진",
+            "url": "https://zdnet.co.kr/view/?no=20261211080114",
+            "source": "ZDNet Korea 2026.12.11 11:06"
+          },
+          {
+            "title": "AI 안전 규범도 주도권 경쟁…영국, 국제 기준 마련 시동",
+            "url": "https://zdnet.co.kr/view/?no=20261211082735",
+            "source": "ZDNet Korea 2026.12.11 09:28"
+          }
+        ]
+      }
+    ]
+  },
+  {
     "id": "20261204-1",
     "title": "더리드온 뉴스레터 · 12월 4일 (금)",
     "category": "newsletter",
