@@ -1,5 +1,75 @@
 [
   {
+    "id": "20261218-1",
+    "title": "더리드온 뉴스레터 · 12월 18일 (금)",
+    "category": "newsletter",
+    "date": "2026-12-18",
+    "draft": false,
+    "vol": 6,
+    "sections": [
+      {
+        "title": "📮 국내 뉴스",
+        "items": [
+          {
+            "title": "네이버클라우드, 국가AI전략위에 '민군협력 AIDC' 제시…\"군은 통제·민간은 운영\"",
+            "url": "https://zdnet.co.kr/view/?no=20261217163202",
+            "source": "ZDNet Korea 2026.12.17 16:32"
+          },
+          {
+            "title": "무인함정 시대 온다…K-방산 과제는 데이터",
+            "url": "https://zdnet.co.kr/view/?no=20261216161435",
+            "source": "ZDNet Korea 2026.12.16 16:34"
+          },
+          {
+            "title": "사이버 공격에 금융권 '흔들'…디지털금융보안국 신설된다",
+            "url": "https://zdnet.co.kr/view/?no=20261216144613",
+            "source": "ZDNet Korea 2026.12.16 14:50"
+          },
+          {
+            "title": "ADD, 국내 첫 10km급 차량형 이동식 양자암호통신 실증",
+            "url": "https://zdnet.co.kr/view/?no=20261215112636",
+            "source": "ZDNet Korea 2026.12.15 11:26"
+          },
+          {
+            "title": "국가AI전략위, 울산서 피지컬 AI 실증 방안 모색",
+            "url": "https://zdnet.co.kr/view/?no=20261214170723",
+            "source": "ZDNet Korea 2026.12.14 17:07"
+          }
+        ]
+      },
+      {
+        "title": "🌍 해외 뉴스",
+        "items": [
+          {
+            "title": "기존 AI가 놓친 보안 허점까지…구글, '제미나이 티타늄' 공개",
+            "url": "https://zdnet.co.kr/view/?no=20261217090620",
+            "source": "ZDNet Korea 2026.12.17 09:35"
+          },
+          {
+            "title": "퀄컴 \"드래곤윙으로 피지컬 AI 시대 '로봇 두뇌' 주도\"",
+            "url": "https://zdnet.co.kr/view/?no=20261216110719",
+            "source": "ZDNet Korea 2026.12.16 16:45"
+          },
+          {
+            "title": "레드햇, 미공개 보안 취약점 1000건 이상 수정…AI 위협 대응 강화",
+            "url": "https://zdnet.co.kr/view/?no=20261215140315",
+            "source": "ZDNet Korea 2026.12.15 14:03"
+          },
+          {
+            "title": "엔비디아와 손잡은 미스트랄…中 AI 아성에 도전장",
+            "url": "https://zdnet.co.kr/view/?no=20261218091628",
+            "source": "ZDNet Korea 2026.12.18 10:18"
+          },
+          {
+            "title": "오픈AI, 美 AI 규제기관 신설 제안…안전 검증 의무화",
+            "url": "https://zdnet.co.kr/view/?no=20261216083544",
+            "source": "ZDNet Korea 2026.12.16 08:56"
+          }
+        ]
+      }
+    ]
+  },
+  {
     "id": "20261211-1",
     "title": "더리드온 뉴스레터 · 12월 11일 (금)",
     "category": "newsletter",
