@@ -1,5 +1,65 @@
 [
   {
+    "id": "20270101-1",
+    "title": "더리드온 뉴스레터 · 1월 1일 (금)",
+    "category": "newsletter",
+    "date": "2027-01-01",
+    "draft": false,
+    "vol": 7,
+    "sections": [
+      {
+        "title": "📮 국내 뉴스",
+        "items": [
+          {
+            "title": "새해 공공용 주파수 34건 공급...군 무인체계·해상 인명구조 지원",
+            "url": "https://zdnet.co.kr/view/?no=20261230112739",
+            "source": "ZDNet Korea 2026.12.30 12:00"
+          },
+          {
+            "title": "국정원 \"올해는 사이버위협 변곡점…내년 AI 연쇄 피해 우려\"",
+            "url": "https://zdnet.co.kr/view/?no=20261230084531",
+            "source": "ZDNet Korea 2026.12.30 08:45"
+          },
+          {
+            "title": "엔키화이트햇, 40C3서 DJI 드론 보안 구조 분석 발표",
+            "url": "https://zdnet.co.kr/view/?no=20261230004757",
+            "source": "ZDNet Korea 2026.12.30 01:16"
+          },
+          {
+            "title": "TTA, AI·6G 등 12대 핵심기술 표준화전략맵 발간",
+            "url": "https://zdnet.co.kr/view/?no=20261228094204",
+            "source": "ZDNet Korea 2026.12.28 09:42"
+          },
+          {
+            "title": "정부, 산학연에 첨단 GPU 3072장 활용 지원한다",
+            "url": "https://zdnet.co.kr/view/?no=20261231175124",
+            "source": "ZDNet Korea 2026.12.31 17:51"
+          }
+        ]
+      },
+      {
+        "title": "🌍 해외 뉴스",
+        "items": [
+          {
+            "title": "구글, 해킹으로 '제미나이4' 코드 유출…비공개 AI도 피해",
+            "url": "https://zdnet.co.kr/view/?no=20261230083041",
+            "source": "ZDNet Korea 2026.12.30 09:33"
+          },
+          {
+            "title": "운전대 놓는 시대 성큼…자율주행 경쟁 새해 분수령",
+            "url": "https://zdnet.co.kr/view/?no=20261229160341",
+            "source": "ZDNet Korea 2026.12.30 08:53"
+          },
+          {
+            "title": "오픈AI, 이용자 확보보다 수익 창출…새해 사업 전략 바꾼다",
+            "url": "https://zdnet.co.kr/view/?no=20261229084915",
+            "source": "ZDNet Korea 2026.12.29 08:53"
+          }
+        ]
+      }
+    ]
+  },
+  {
     "id": "20261218-1",
     "title": "더리드온 뉴스레터 · 12월 18일 (금)",
     "category": "newsletter",
